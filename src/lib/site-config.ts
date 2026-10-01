@@ -1,9 +1,7 @@
 /**
- * Domena zostanie podmieniona po stronie klienta — do tego czasu
- * cały serwis (kanoniczne adresy, sitemap, e-mail kontaktowy) opiera się
- * na tym jednym placeholderze, ustawianym przez zmienną środowiskową.
+ * Canonical domain, overridable for deployment previews through the environment.
  */
-const FALLBACK_HOST = "domena-do-podmiany.pl";
+const FALLBACK_HOST = "xanbert.biz";
 
 function resolveHost(): string {
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();

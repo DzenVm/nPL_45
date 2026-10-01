@@ -30,16 +30,15 @@ Serwis wystartuje na `http://localhost:3000`.
 
 ## Zmienne środowiskowe
 
-Skopiuj `.env.example` do `.env.local` i uzupełnij docelową domenę:
+Skopiuj `.env.example` do `.env.local` i ustaw publiczny adres witryny:
 
 ```bash
 cp .env.example .env.local
 ```
 
-`NEXT_PUBLIC_SITE_URL` jest jedynym źródłem prawdy o domenie — wykorzystują
+`NEXT_PUBLIC_SITE_URL` jest źródłem prawdy o domenie — wykorzystują
 je metadane SEO, `sitemap.xml`, `robots.txt` oraz adresy kontaktowe w stopce
-i na stronie kontaktowej. Dopóki zmienna nie jest ustawiona, serwis używa
-czytelnej zaślepki `domena-do-podmiany.pl`.
+i na stronie kontaktowej. Domyślny adres witryny to `https://xanbert.biz`.
 
 ## Build produkcyjny
 
@@ -58,12 +57,12 @@ od komponentów, co ułatwia dalszą edycję kopii bez dotykania JSX.
 1. Zaimportuj repozytorium w Vercel jako projekt Next.js (autodetekcja,
    framework preset ustawi się automatycznie).
 2. W ustawieniach projektu (Settings → Environment Variables) dodaj
-   `NEXT_PUBLIC_SITE_URL` z docelowym adresem domeny.
-3. Podepnij domenę w Settings → Domains po jej przygotowaniu.
+   `NEXT_PUBLIC_SITE_URL=https://xanbert.biz`.
+3. Dodaj `xanbert.biz` w Settings → Domains i skonfiguruj rekordy DNS
+   wskazane przez Vercel u rejestratora domeny.
 4. Deploy — komenda budowania (`next build`) i uruchomieniowa są
    standardowe dla frameworka Next.js i nie wymagają dodatkowej konfiguracji
    w `vercel.json`.
 
-Do czasu podania docelowej domeny serwis działa poprawnie na
-`*.vercel.app` — jedyną widoczną różnicą jest zaślepka domeny w stopce i
-adresach e-mail.
+Domena musi być również dodana w panelu hostingu, a jej rekordy DNS
+skonfigurowane u rejestratora domeny.
